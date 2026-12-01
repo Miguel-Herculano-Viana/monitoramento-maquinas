@@ -1,0 +1,75 @@
+@base = http://localhost:8080
+
+### Página inicial
+GET {{base}}/
+
+### Status da aplicação
+GET {{base}}/status
+
+### Versão
+GET {{base}}/versao
+
+### Listar máquinas
+GET {{base}}/maquinas
+
+### Consultar máquina por id
+GET {{base}}/maquinas/1
+
+### Cadastrar máquina (201)
+POST {{base}}/maquinas/cadastro
+Content-Type: application/json
+
+{
+  "nome": "Máquina CNC 03",
+  "tipo": "CNC",
+  "setor": "Usinagem",
+  "status": "em operação"
+}
+
+### Atualizar máquina (200)
+PUT {{base}}/maquinas/1
+Content-Type: application/json
+
+{
+  "nome": "Máquina CNC 01",
+  "tipo": "CNC",
+  "setor": "Usinagem",
+  "status": "parada"
+}
+
+### Remover máquina (204)
+DELETE {{base}}/maquinas/3
+
+### Consultar produção (todas)
+GET {{base}}/producao
+
+### Consultar produção de uma máquina
+GET {{base}}/producao?maquinaId=1
+
+### Registrar produção (201)
+POST {{base}}/producao
+Content-Type: application/json
+
+{
+  "maquinaId": 1,
+  "consumoKw": 12.5,
+  "horarioAcionamento": "08:30",
+  "pecasProduzidas": 150
+}
+
+### Atualizar registro de produção (200)
+PUT {{base}}/producao/1
+Content-Type: application/json
+
+{
+  "maquinaId": 1,
+  "consumoKw": 13.0,
+  "horarioAcionamento": "08:45",
+  "pecasProduzidas": 160
+}
+
+### Remover registro de produção (204)
+DELETE {{base}}/producao/1
+
+### Máquina inexistente (404)
+GET {{base}}/maquinas/999999
