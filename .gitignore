@@ -1,0 +1,15 @@
+# Maven
+target/
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.classpath
+*.project
+.settings/
+
+# Sistema / segredos
+.DS_Store
+.env
+HELP.md
