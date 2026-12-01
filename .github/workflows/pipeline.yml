@@ -1,0 +1,40 @@
+name: CI - Build e Testes
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-e-testes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Baixar o código-fonte do repositório
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar o ambiente Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: 3. Instalar as dependências com o Maven
+        run: mvn -B dependency:resolve
+
+      - name: 4. Compilar a aplicação Spring Boot
+        run: mvn -B compile
+
+      - name: 5. Executar os testes automatizados (JUnit 5 + MockMvc)
+        run: mvn -B test
+
+      - name: 6. Gerar o arquivo .jar
+        run: mvn -B package -DskipTests
+
+      - name: 7. Guardar o .jar gerado como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitoramento-maquinas-jar
+          path: target/app.jar
